@@ -2,7 +2,7 @@
 export const norm = (t) => ({
   ...t,
   album: t.album || "",
-  released: String(t.released ?? t.year ?? ""),
+  released: String(t.released ?? ""),
   genres: [].concat(t.genres || []),
   sub: [].concat(t.sub || []),
   moods: [].concat(t.moods || []),

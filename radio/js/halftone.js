@@ -8,7 +8,7 @@
 export const PITCH = 16,
   RMAX = 7.2;
 const TAU = 2 * Math.PI;
-const cl = (v) => (v < 0 ? 0 : v > 7.4 ? 7.4 : v);
+const cl = (v) => (v < 0 ? 0 : v > RMAX ? RMAX : v);
 const ramp = (a, b, v) => Math.min(1, Math.max(0, (v - a) / (b - a))); // a에서 0, b에서 1
 
 // 무대 맨 위(머리말 아래)와 재킷 아래(제목 줄)에서 점을 줄여 없앤다. 맨 위에서 줄이지 않으면 점이 머리말 밑에서 잘린 것처럼 보인다

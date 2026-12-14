@@ -13,7 +13,7 @@ const toggle = (k, v) =>
     ? picks.filter((p) => p[0] !== k || p[1] !== v)
     : [...picks, [k, v]]);
 
-export function readouts(data) {
+function readouts(data) {
   const a = new Set(data.map((t) => t.artist)).size,
     c = data.filter((t) => t.comment).length;
   $("read").innerHTML = [
@@ -235,7 +235,9 @@ function jumpIndex(view) {
 let down = false,
   auto = 0; // 코드가 마지막으로 옮긴 스크롤 위치. 그 위치로 오는 scroll 이벤트 한 번을 빼고 나면 지운다
 // 가로로 눕힌 휴대폰은 무대와 목록이 두 열이라(stage.css) 접어도 목록이 늘지 않는다
-const flat = matchMedia("(orientation: landscape) and (height <= 33.75em)");
+const flat = matchMedia(
+  "(width <= 56.25em) and (orientation: landscape) and (height <= 33.75em)",
+);
 const fold = () =>
   $("stage").classList.toggle(
     "fold",
